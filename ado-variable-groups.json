@@ -1,0 +1,61 @@
+{
+  "organization": "konjur",
+  "project": "GenAI",
+  "variable_groups": [
+    {
+      "id": 3,
+      "name": "vg-mig-test",
+      "environment_name": "vg-mig-test",
+      "description": "Test variable group",
+      "type": "Vsts",
+      "variables": [
+        {
+          "name": "test",
+          "normalized_name": "TEST",
+          "is_secret": false,
+          "value": "abc",
+          "has_exported_value": true
+        },
+        {
+          "name": "test2",
+          "normalized_name": "TEST2",
+          "is_secret": false,
+          "value": "def",
+          "has_exported_value": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "azure-static-web-apps-mango-sky-035d31f00-variable-group",
+      "environment_name": "azure-static-web-apps-mango-sky-035d31f00-variable-group",
+      "description": "A variable group for Static Web App Deployment",
+      "type": "Vsts",
+      "variables": [
+        {
+          "name": "AZURE_STATIC_WEB_APPS_API_TOKEN_MANGO_SKY_035D31F00",
+          "normalized_name": "AZURE_STATIC_WEB_APPS_API_TOKEN_MANGO_SKY_035D31F00",
+          "is_secret": true,
+          "value": null,
+          "has_exported_value": false
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "azure-static-web-apps-mango-rock-01370ef00-variable-group",
+      "environment_name": "azure-static-web-apps-mango-rock-01370ef00-variable-group",
+      "description": "A variable group for Static Web App Deployment",
+      "type": "Vsts",
+      "variables": [
+        {
+          "name": "AZURE_STATIC_WEB_APPS_API_TOKEN_MANGO_ROCK_01370EF00",
+          "normalized_name": "AZURE_STATIC_WEB_APPS_API_TOKEN_MANGO_ROCK_01370EF00",
+          "is_secret": true,
+          "value": null,
+          "has_exported_value": false
+        }
+      ]
+    }
+  ]
+}
