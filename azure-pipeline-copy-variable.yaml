@@ -1,0 +1,78 @@
+trigger: none
+pr: none
+
+parameters:
+  - name: organization
+    type: string
+    default: 'konjur'
+  - name: sourceProject
+    type: string
+    default: 'GenAI'
+  - name: targetProject
+    type: string
+    default: 'GenAI-Migrate'
+  - name: mode
+    type: string
+    default: 'share'
+    values:
+      - share
+      - copy
+  - name: pythonVersion
+    type: string
+    default: '3.11'
+  - name: overwriteTarget
+    type: boolean
+    default: false
+  - name: useSecureSecretFile
+    type: boolean
+    default: false
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  scriptPath: 'migrate_ado_variable_groups.py'
+
+steps:
+  - checkout: self
+
+  - task: UsePythonVersion@0
+    displayName: 'Use Python ${{ parameters.pythonVersion }}'
+    inputs:
+      versionSpec: '${{ parameters.pythonVersion }}'
+
+  - script: |
+      python --version
+      python -m pip install --upgrade pip
+      pip install requests
+    displayName: 'Install Python dependencies'
+
+  # Optional: download a Secure File that contains secret-values.json
+  - ${{ if eq(parameters.useSecureSecretFile, true) }}:
+    - task: DownloadSecureFile@1
+      name: secretValues
+      displayName: 'Download secret values file'
+      inputs:
+        secureFile: 'secret-values.json'
+
+  - script: |
+      set -e
+
+      CMD="python $(scriptPath) \
+        --organization '${{ parameters.organization }}' \
+        --source-project '${{ parameters.sourceProject }}' \
+        --target-project '${{ parameters.targetProject }}' \
+        --mode '${{ parameters.mode }}' \
+        --pat '$(adoPat)'"
+
+      if [ '${{ parameters.overwriteTarget }}' = 'true' ]; then
+        CMD="$CMD --overwrite-target"
+      fi
+
+      if [ '${{ parameters.useSecureSecretFile }}' = 'true' ]; then
+        CMD="$CMD --secret-values-file '$(secretValues.secureFilePath)'"
+      fi
+
+      echo "Running migration..."
+      eval "$CMD"
+    displayName: 'Run variable group migration'
